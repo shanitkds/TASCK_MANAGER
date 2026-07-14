@@ -1,11 +1,11 @@
 {
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "https://tasck-manager.onrender.com/:path*"
+      "source": "/api/(.*)",
+      "destination": "https://tasck-manager.onrender.com/$1"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]
