@@ -69,9 +69,16 @@ SIMPLE_JWT = {
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
 }
 
-# Use True in production when the API is served over HTTPS.
-JWT_COOKIE_SECURE = env_bool('JWT_COOKIE_SECURE', False)
-JWT_COOKIE_SAMESITE = os.getenv('JWT_COOKIE_SAMESITE', 'Lax')
+
+IS_RENDER = env_bool('RENDER', False)
+JWT_COOKIE_SECURE = env_bool('JWT_COOKIE_SECURE', IS_RENDER or not DEBUG)
+JWT_COOKIE_SAMESITE = os.getenv(
+    'JWT_COOKIE_SAMESITE',
+    'None' if IS_RENDER or not DEBUG else 'Lax',
+)
+
+# Trust Render's HTTPS reverse-proxy header.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 AUTH_USER_MODEL = 'users.User'
 
