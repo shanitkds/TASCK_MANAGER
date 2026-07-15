@@ -77,7 +77,6 @@ JWT_COOKIE_SAMESITE = os.getenv(
     'None' if IS_RENDER or not DEBUG else 'Lax',
 )
 
-# Trust Render's HTTPS reverse-proxy header.
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 AUTH_USER_MODEL = 'users.User'
